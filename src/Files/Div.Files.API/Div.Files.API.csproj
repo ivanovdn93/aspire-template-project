@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Altavec.Aspire.Hosting.MinIO" Version="9.3.1" />
+        <PackageReference Include="Aspire.Hosting" Version="9.3.1" />
+        <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="9.3.1" />
+        <PackageReference Include="Aspire.Keycloak.Authentication" Version="9.3.1-preview.1.25305.6" />
+        <PackageReference Include="Keycloak.AuthServices.Authentication" Version="2.6.1" />
+        <PackageReference Include="Keycloak.AuthServices.Authorization" Version="2.6.1" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.2"/>
+        <PackageReference Include="Minio.AspNetCore" Version="6.0.1" />
+        <PackageReference Include="NSwag.AspNetCore" Version="14.5.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Include="..\..\..\.dockerignore">
+        <Link>.dockerignore</Link>
+      </Content>
+      <Content Update="appsettings.Development.json">
+        <DependentUpon>appsettings.json</DependentUpon>
+      </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\Div.ServiceDefaults\Div.ServiceDefaults.csproj" />
+      <ProjectReference Include="..\..\Div.Common\Div.Common.csproj" />
+      <ProjectReference Include="..\Div.Files.Application\Div.Files.Application.csproj" />
+      <ProjectReference Include="..\Div.Files.Domain\Div.Files.Domain.csproj" />
+      <ProjectReference Include="..\Div.Files.Infrastructure\Div.Files.Infrastructure.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Include="tessdata\**" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>
