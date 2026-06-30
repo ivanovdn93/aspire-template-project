@@ -1,0 +1,255 @@
+@page "/library"
+@attribute [Authorize]
+@rendermode InteractiveServer
+@inject BooksApiClient Books
+
+<PageTitle>Моя библиотека</PageTitle>
+
+<h1>Моя библиотека</h1>
+
+<section class="card upload-card">
+    <h2>Добавить книгу</h2>
+    <div class="form-grid">
+        <label>
+            Название
+            <input @bind="title" placeholder="Война и мир" />
+        </label>
+        <label>
+            Автор
+            <input @bind="author" placeholder="Лев Толстой" />
+        </label>
+        <label>
+            Файл книги
+            <InputFile OnChange="OnFileChange" />
+        </label>
+    </div>
+
+    @if (selectedFile is not null)
+    {
+        <p class="hint">Выбран файл: <strong>@selectedFile.Name</strong> (@FormatSize(selectedFile.Size))</p>
+    }
+
+    <button class="btn" @onclick="UploadAsync"
+            disabled="@(isUploading || selectedFile is null || string.IsNullOrWhiteSpace(title))">
+        @(isUploading ? "Загрузка…" : "Загрузить")
+    </button>
+
+    @if (message is not null)
+    {
+        <div class="alert @(isError ? "alert-error" : "alert-success")">@message</div>
+    }
+</section>
+
+<section class="card">
+    <h2>Мои книги</h2>
+
+    @if (isLoading)
+    {
+        <p class="muted">Загрузка…</p>
+    }
+    else if (books.Count == 0)
+    {
+        <p class="muted">У вас пока нет книг. Загрузите первую!</p>
+    }
+    else
+    {
+        <table class="book-table">
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Автор</th>
+                    <th>Файл</th>
+                    <th>Размер</th>
+                    <th>Добавлена</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in books)
+                {
+                    <tr>
+                        @if (editingId == book.Id)
+                        {
+                            <td><input @bind="editTitle" /></td>
+                            <td><input @bind="editAuthor" /></td>
+                            <td>@book.FileName</td>
+                            <td>@FormatSize(book.Size)</td>
+                            <td>@book.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                            <td class="actions">
+                                <button class="link-button" @onclick="() => SaveEditAsync(book.Id)">Сохранить</button>
+                                <button class="link-button" @onclick="CancelEdit">Отмена</button>
+                            </td>
+                        }
+                        else
+                        {
+                            <td>@book.Title</td>
+                            <td>@book.Author</td>
+                            <td>@book.FileName</td>
+                            <td>@FormatSize(book.Size)</td>
+                            <td>@book.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                            <td class="actions">
+                                <a class="link-button" href="@($"/books/{book.Id}/download")" target="_blank">Скачать</a>
+                                <button class="link-button" @onclick="() => StartEdit(book)">Изменить</button>
+                                <button class="link-button danger" @onclick="() => DeleteAsync(book.Id)">Удалить</button>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>
+
+@code {
+    [CascadingParameter]
+    private Task<AuthenticationState>? AuthState { get; set; }
+
+    private readonly List<BookDto> books = new();
+    private bool isLoading = true;
+
+    private string title = string.Empty;
+    private string author = string.Empty;
+    private IBrowserFile? selectedFile;
+    private bool isUploading;
+    private string? message;
+    private bool isError;
+
+    private Guid? editingId;
+    private string editTitle = string.Empty;
+    private string editAuthor = string.Empty;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        isLoading = true;
+        var token = await GetTokenAsync();
+        var result = await Books.GetBooksAsync(token);
+        books.Clear();
+        books.AddRange(result);
+        isLoading = false;
+    }
+
+    private void OnFileChange(InputFileChangeEventArgs e)
+    {
+        selectedFile = e.File;
+        if (string.IsNullOrWhiteSpace(title) && selectedFile is not null)
+        {
+            title = Path.GetFileNameWithoutExtension(selectedFile.Name);
+        }
+    }
+
+    private async Task UploadAsync()
+    {
+        if (selectedFile is null || string.IsNullOrWhiteSpace(title))
+        {
+            return;
+        }
+
+        isUploading = true;
+        message = null;
+        try
+        {
+            var token = await GetTokenAsync();
+            await using var stream = selectedFile.OpenReadStream(maxAllowedSize: 200L * 1024 * 1024);
+            var (ok, error) = await Books.UploadAsync(
+                title.Trim(), author?.Trim() ?? string.Empty, selectedFile.Name, selectedFile.ContentType, stream, token);
+
+            if (ok)
+            {
+                message = "Книга загружена.";
+                isError = false;
+                title = string.Empty;
+                author = string.Empty;
+                selectedFile = null;
+                await LoadAsync();
+            }
+            else
+            {
+                message = MapError(error);
+                isError = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            message = "Ошибка загрузки: " + ex.Message;
+            isError = true;
+        }
+        finally
+        {
+            isUploading = false;
+        }
+    }
+
+    private void StartEdit(BookDto book)
+    {
+        editingId = book.Id;
+        editTitle = book.Title;
+        editAuthor = book.Author;
+    }
+
+    private void CancelEdit() => editingId = null;
+
+    private async Task SaveEditAsync(Guid id)
+    {
+        var token = await GetTokenAsync();
+        if (await Books.UpdateAsync(id, editTitle.Trim(), editAuthor?.Trim() ?? string.Empty, token))
+        {
+            editingId = null;
+            await LoadAsync();
+        }
+        else
+        {
+            message = "Не удалось сохранить изменения.";
+            isError = true;
+        }
+    }
+
+    private async Task DeleteAsync(Guid id)
+    {
+        var token = await GetTokenAsync();
+        if (await Books.DeleteAsync(id, token))
+        {
+            await LoadAsync();
+        }
+        else
+        {
+            message = "Не удалось удалить книгу.";
+            isError = true;
+        }
+    }
+
+    private async Task<string> GetTokenAsync()
+    {
+        if (AuthState is null)
+        {
+            return string.Empty;
+        }
+
+        var state = await AuthState;
+        return state.User.FindFirst("access_token")?.Value ?? string.Empty;
+    }
+
+    private static string MapError(string? code) => code switch
+    {
+        "book.invalid_file" => "Недопустимый файл. Разрешены: pdf, epub, fb2, txt, djvu, doc, docx.",
+        "book.invalid_file_name" => "Недопустимое имя файла.",
+        "book.invalid_metadata" => "Укажите название книги.",
+        "book.storage_error" => "Ошибка хранилища. Попробуйте позже.",
+        _ => "Не удалось загрузить книгу."
+    };
+
+    private static string FormatSize(long bytes)
+    {
+        string[] units = { "Б", "КБ", "МБ", "ГБ" };
+        double size = bytes;
+        var unit = 0;
+        while (size >= 1024 && unit < units.Length - 1)
+        {
+            size /= 1024;
+            unit++;
+        }
+
+        return $"{size:0.#} {units[unit]}";
+    }
+}

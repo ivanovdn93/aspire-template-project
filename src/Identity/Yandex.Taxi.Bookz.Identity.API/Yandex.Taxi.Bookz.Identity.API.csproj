@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Yandex.Taxi.Bookz.Identity.API</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.3.0" />
+    <PackageReference Include="NSwag.AspNetCore" Version="14.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Yandex.Taxi.Bookz.ServiceDefaults\Yandex.Taxi.Bookz.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\Yandex.Taxi.Bookz.Common\Yandex.Taxi.Bookz.Common.csproj" />
+    <ProjectReference Include="..\Yandex.Taxi.Bookz.Identity.Domain\Yandex.Taxi.Bookz.Identity.Domain.csproj" />
+    <ProjectReference Include="..\Yandex.Taxi.Bookz.Identity.Infrastructure\Yandex.Taxi.Bookz.Identity.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,43 @@
+@page "/register"
+
+<PageTitle>Регистрация</PageTitle>
+
+<div class="auth-card">
+    <h1>Регистрация</h1>
+
+    @if (ErrorMessage is not null)
+    {
+        <div class="alert alert-error">@ErrorMessage</div>
+    }
+
+    <form method="post" action="/auth/register" class="auth-form">
+        <label>
+            Имя
+            <input type="text" name="displayName" autocomplete="name" required />
+        </label>
+        <label>
+            Эл. почта
+            <input type="email" name="email" autocomplete="username" required />
+        </label>
+        <label>
+            Пароль (минимум 6 символов)
+            <input type="password" name="password" autocomplete="new-password" minlength="6" required />
+        </label>
+        <button type="submit" class="btn">Создать аккаунт</button>
+    </form>
+
+    <p class="muted">Уже есть аккаунт? <a href="/login">Войти</a></p>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    public string? Error { get; set; }
+
+    private string? ErrorMessage => Error switch
+    {
+        null or "" => null,
+        "auth.email_taken" => "Эта почта уже зарегистрирована.",
+        "auth.invalid_request" => "Проверьте корректность данных (пароль — минимум 6 символов).",
+        _ => "Не удалось зарегистрироваться. Попробуйте ещё раз."
+    };
+}

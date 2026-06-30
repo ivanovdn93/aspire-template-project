@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Yandex.Taxi.Bookz.Books.Infrastructure</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Yandex.Taxi.Bookz.Books.Application\Yandex.Taxi.Bookz.Books.Application.csproj" />
+    <ProjectReference Include="..\Yandex.Taxi.Bookz.Books.Domain\Yandex.Taxi.Bookz.Books.Domain.csproj" />
+    <ProjectReference Include="..\..\Yandex.Taxi.Bookz.Common\Yandex.Taxi.Bookz.Common.csproj" />
+  </ItemGroup>
+
+</Project>

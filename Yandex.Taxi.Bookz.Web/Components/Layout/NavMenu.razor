@@ -1,0 +1,15 @@
+<nav class="nav">
+    <AuthorizeView>
+        <Authorized>
+            <a href="/library">Моя библиотека</a>
+            <span class="nav-user">@context.User.Identity?.Name</span>
+            <form method="post" action="/auth/logout" class="inline-form">
+                <button type="submit" class="link-button">Выйти</button>
+            </form>
+        </Authorized>
+        <NotAuthorized>
+            <a href="/login">Вход</a>
+            <a href="/register">Регистрация</a>
+        </NotAuthorized>
+    </AuthorizeView>
+</nav>

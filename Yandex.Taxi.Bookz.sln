@@ -1,0 +1,82 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.AppHost", "Yandex.Taxi.Bookz.AppHost\Yandex.Taxi.Bookz.AppHost.csproj", "{60D77D5F-26F0-484F-BA57-FEAD50A60B86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.ServiceDefaults", "Yandex.Taxi.Bookz.ServiceDefaults\Yandex.Taxi.Bookz.ServiceDefaults.csproj", "{FD63B656-1AAA-489B-A63C-C173960E1287}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.Common", "src\Yandex.Taxi.Bookz.Common\Yandex.Taxi.Bookz.Common.csproj", "{51064542-C85E-4AB6-B70B-382153C4C456}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.Books.Domain", "src\Books\Yandex.Taxi.Bookz.Books.Domain\Yandex.Taxi.Bookz.Books.Domain.csproj", "{92F23A7C-303D-4A9A-97C0-A6ABEE8A154E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.Books.Application", "src\Books\Yandex.Taxi.Bookz.Books.Application\Yandex.Taxi.Bookz.Books.Application.csproj", "{AB82350E-2780-40D6-850D-6531A425054D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.Books.Infrastructure", "src\Books\Yandex.Taxi.Bookz.Books.Infrastructure\Yandex.Taxi.Bookz.Books.Infrastructure.csproj", "{98DF50CA-6DFD-44F0-BEBC-081892058620}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.Books.API", "src\Books\Yandex.Taxi.Bookz.Books.API\Yandex.Taxi.Bookz.Books.API.csproj", "{4684F183-5377-4E0B-9EAA-754A7E4C2D39}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.Identity.Domain", "src\Identity\Yandex.Taxi.Bookz.Identity.Domain\Yandex.Taxi.Bookz.Identity.Domain.csproj", "{A371CD1F-2DF1-48DE-A108-3BA0310C4937}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.Identity.Infrastructure", "src\Identity\Yandex.Taxi.Bookz.Identity.Infrastructure\Yandex.Taxi.Bookz.Identity.Infrastructure.csproj", "{34ABFB24-566C-4989-A61C-AE90113FA2D6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.Identity.API", "src\Identity\Yandex.Taxi.Bookz.Identity.API\Yandex.Taxi.Bookz.Identity.API.csproj", "{9A58A7BC-4044-4203-90F9-43A917A71A4C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yandex.Taxi.Bookz.Web", "Yandex.Taxi.Bookz.Web\Yandex.Taxi.Bookz.Web.csproj", "{F4EB4C5A-E8D1-4CD5-B1F0-A844F49F6CE8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{60D77D5F-26F0-484F-BA57-FEAD50A60B86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{60D77D5F-26F0-484F-BA57-FEAD50A60B86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{60D77D5F-26F0-484F-BA57-FEAD50A60B86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{60D77D5F-26F0-484F-BA57-FEAD50A60B86}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD63B656-1AAA-489B-A63C-C173960E1287}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD63B656-1AAA-489B-A63C-C173960E1287}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD63B656-1AAA-489B-A63C-C173960E1287}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD63B656-1AAA-489B-A63C-C173960E1287}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51064542-C85E-4AB6-B70B-382153C4C456}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51064542-C85E-4AB6-B70B-382153C4C456}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51064542-C85E-4AB6-B70B-382153C4C456}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51064542-C85E-4AB6-B70B-382153C4C456}.Release|Any CPU.Build.0 = Release|Any CPU
+		{92F23A7C-303D-4A9A-97C0-A6ABEE8A154E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92F23A7C-303D-4A9A-97C0-A6ABEE8A154E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92F23A7C-303D-4A9A-97C0-A6ABEE8A154E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92F23A7C-303D-4A9A-97C0-A6ABEE8A154E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB82350E-2780-40D6-850D-6531A425054D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB82350E-2780-40D6-850D-6531A425054D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB82350E-2780-40D6-850D-6531A425054D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB82350E-2780-40D6-850D-6531A425054D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98DF50CA-6DFD-44F0-BEBC-081892058620}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98DF50CA-6DFD-44F0-BEBC-081892058620}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98DF50CA-6DFD-44F0-BEBC-081892058620}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98DF50CA-6DFD-44F0-BEBC-081892058620}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4684F183-5377-4E0B-9EAA-754A7E4C2D39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4684F183-5377-4E0B-9EAA-754A7E4C2D39}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4684F183-5377-4E0B-9EAA-754A7E4C2D39}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4684F183-5377-4E0B-9EAA-754A7E4C2D39}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A371CD1F-2DF1-48DE-A108-3BA0310C4937}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A371CD1F-2DF1-48DE-A108-3BA0310C4937}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A371CD1F-2DF1-48DE-A108-3BA0310C4937}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A371CD1F-2DF1-48DE-A108-3BA0310C4937}.Release|Any CPU.Build.0 = Release|Any CPU
+		{34ABFB24-566C-4989-A61C-AE90113FA2D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34ABFB24-566C-4989-A61C-AE90113FA2D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34ABFB24-566C-4989-A61C-AE90113FA2D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34ABFB24-566C-4989-A61C-AE90113FA2D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A58A7BC-4044-4203-90F9-43A917A71A4C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A58A7BC-4044-4203-90F9-43A917A71A4C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A58A7BC-4044-4203-90F9-43A917A71A4C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A58A7BC-4044-4203-90F9-43A917A71A4C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4EB4C5A-E8D1-4CD5-B1F0-A844F49F6CE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4EB4C5A-E8D1-4CD5-B1F0-A844F49F6CE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4EB4C5A-E8D1-4CD5-B1F0-A844F49F6CE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4EB4C5A-E8D1-4CD5-B1F0-A844F49F6CE8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

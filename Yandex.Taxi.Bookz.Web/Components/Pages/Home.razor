@@ -1,0 +1,20 @@
+@page "/"
+
+<PageTitle>Яндекс.Такси Bookz — электронная библиотека</PageTitle>
+
+<div class="hero">
+    <h1>Электронная библиотека книг</h1>
+    <p class="lead">Личная коллекция книг каждого пользователя: загружайте, читайте и удаляйте свои книги.</p>
+
+    <AuthorizeView>
+        <Authorized>
+            <a class="btn" href="/library">Перейти в мою библиотеку</a>
+        </Authorized>
+        <NotAuthorized>
+            <div class="hero-actions">
+                <a class="btn" href="/login">Войти</a>
+                <a class="btn btn-secondary" href="/register">Регистрация</a>
+            </div>
+        </NotAuthorized>
+    </AuthorizeView>
+</div>

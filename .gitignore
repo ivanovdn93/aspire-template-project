@@ -207,3 +207,7 @@ logs/
 # Temporary files
 *.tmp
 *.temp
+
+# Book file storage (local IBookStorage backend)
+book-storage/
+**/book-storage/

@@ -1,0 +1,39 @@
+@page "/login"
+
+<PageTitle>Вход</PageTitle>
+
+<div class="auth-card">
+    <h1>Вход</h1>
+
+    @if (ErrorMessage is not null)
+    {
+        <div class="alert alert-error">@ErrorMessage</div>
+    }
+
+    <form method="post" action="/auth/login" class="auth-form">
+        <label>
+            Эл. почта
+            <input type="email" name="email" autocomplete="username" required />
+        </label>
+        <label>
+            Пароль
+            <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn">Войти</button>
+    </form>
+
+    <p class="muted">Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    public string? Error { get; set; }
+
+    private string? ErrorMessage => Error switch
+    {
+        null or "" => null,
+        "auth.invalid_credentials" => "Неверная почта или пароль.",
+        "auth.invalid_request" => "Проверьте корректность введённых данных.",
+        _ => "Не удалось выполнить вход. Попробуйте ещё раз."
+    };
+}
